@@ -1,19 +1,26 @@
 // src/App.jsx (Integrasi Lengkap TaskForm + TaskList)
-import { useState, useEffect } from 'react';
-import './App.css';
-import TaskForm from './components/TaskForm';
-import TaskList from './components/TaskList';
+import { useState, useEffect } from "react";
+import "./App.css";
+import TaskForm from "./components/TaskForm";
+import TaskList from "./components/TaskList";
 
 function App() {
   const [tasks, setTasks] = useState(() => {
-    const saved = localStorage.getItem('kanban-mandiri-tasks');
+    const saved = localStorage.getItem("kanban-mandiri-tasks");
     return saved
       ? JSON.parse(saved)
-      : [{ id: 1, title: 'Contoh Tugas Awal dari PRD', priority: 'Tinggi', completed: false }];
+      : [
+          {
+            id: 1,
+            title: "Contoh Tugas Awal dari PRD",
+            priority: "Tinggi",
+            completed: false,
+          },
+        ];
   });
 
   useEffect(() => {
-    localStorage.setItem('kanban-mandiri-tasks', JSON.stringify(tasks));
+    localStorage.setItem("kanban-mandiri-tasks", JSON.stringify(tasks));
   }, [tasks]);
 
   const handleAddTask = (newTask) => {
@@ -21,7 +28,9 @@ function App() {
   };
 
   const handleToggleTask = (id) => {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)));
+    setTasks(
+      tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    );
   };
 
   const handleDeleteTask = (id) => {
@@ -31,7 +40,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Papan Kanban Tugas Mandiri</h1>
+        <h1>Manajemen Tugas Harian</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
 
