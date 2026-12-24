@@ -38,3 +38,11 @@ State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut
 1. Pembaruan state array wajib immutable (`[...tasks, newTask]`, `.map()`, `.filter()`).
 2. Data `tasks` tersimpan otomatis di `localStorage` dengan kunci `"kanban-mandiri-tasks"`.
 3. Proyek lolos `npm run build` tanpa error maupun warning.
+
+### Iterasi 3: Fitur Pencarian Tugas (`src/components/TaskList.jsx` via Pull Request)
+
+- Menambahkan state lokal `searchQuery` untuk menyimpan kata kunci pencarian.
+- Menampilkan input teks pencarian dengan class `.input` dari `src/App.css` (tanpa library eksternal).
+- Pencarian bersifat _case-insensitive_ berdasarkan `task.title` dan mengabaikan spasi berlebih di awal/akhir (`trim()`).
+- Pencarian bekerja bersamaan (logika AND) dengan filter status `"Semua"`, `"Aktif"`, dan `"Selesai"`.
+- Jika tidak ada tugas yang cocok dengan kata kunci pencarian, tampilkan pesan informatif menggunakan class `.kosong`.
