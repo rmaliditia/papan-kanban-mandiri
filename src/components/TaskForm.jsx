@@ -1,12 +1,12 @@
 // src/components/TaskForm.jsx (Hasil Vibe Coding Terverifikasi)
-import { useState } from "react";
+import { useState } from 'react';
 
 function TaskForm({ onAddTask }) {
-  const [title, setTitle] = useState("");
-  const [priority, setPriority] = useState("Sedang");
+  const [title, setTitle] = useState('');
+  const [priority, setPriority] = useState('Sedang');
 
   const terlaluPanjang = title.length > 60;
-  const tidakValid = title.trim() === "" || terlaluPanjang;
+  const tidakValid = title.trim() === '' || terlaluPanjang;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -19,8 +19,8 @@ function TaskForm({ onAddTask }) {
       completed: false,
     });
 
-    setTitle("");
-    setPriority("Sedang");
+    setTitle('');
+    setPriority('Sedang');
   };
 
   return (
@@ -47,9 +47,7 @@ function TaskForm({ onAddTask }) {
         </button>
       </div>
       {terlaluPanjang && (
-        <p className="galat">
-          Judul tugas maksimal 60 karakter ({title.length}/60).
-        </p>
+        <p className="galat">Judul tugas maksimal 60 karakter ({title.length}/60).</p>
       )}
     </form>
   );
