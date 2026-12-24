@@ -31,7 +31,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Papan Kanban Tugas Mandiri</h1>
+        <h1>Papan Kanban Praktikum Web</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
 
